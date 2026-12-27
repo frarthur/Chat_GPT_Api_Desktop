@@ -1,59 +1,45 @@
+<p align="right"><a href="README.fr.md"><kbd>&nbsp;🇫🇷&nbsp;Français</kbd></a></p>
+
 # ChatGPT Interface
 
-Cette application est une interface utilisateur pour interagir avec l'API OpenAI GPT. Elle permet d'envoyer des messages texte et des images à l'API et d'afficher les réponses de manière interactive.
+Tkinter desktop app to chat with OpenAI models from a local window. Messages are sent through the OpenAI API and answers appear word by word.
 
-## Prérequis
+## Features
 
-- Python 3.x
-- Un compte OpenAI avec une clé API valide
+- Text chat with model selector (`gpt-3.5-turbo`, `gpt-4`, `gpt-4o-mini`)
+- Answers displayed word by word
+- Dark and light themes
+- Send with the **Envoyer** button or `Ctrl+Enter`
+
+## Requirements
+
+- Python 3 with Tkinter
+- An OpenAI API key
 
 ## Installation
 
-1. Clonez ce dépôt sur votre machine locale :
+```bash
+pip install openai python-dotenv
+```
 
-    ```sh
-    git clone https://github.com/votre-utilisateur/votre-repo.git
-    cd votre-repo
-    ```
+Create a `.env` file at the project root:
 
-2. Installez les dépendances requises :
+```properties
+OPENAI_API_KEY=sk-...
+```
 
-    ```sh
-    pip install -r requirements.txt
-    ```
+## Configuration
 
-3. Créez un fichier `.env` à la racine du projet et ajoutez votre clé API OpenAI :
+| Variable | Role |
+| --- | --- |
+| `OPENAI_API_KEY` | OpenAI API key, read from `.env` at startup |
 
-    ```sh
-    touch .env
-    ```
+## Usage
 
-    Ouvrez le fichier [.env](http://_vscodecontentref_/0) et ajoutez la ligne suivante :
+```bash
+python main.py
+```
 
-    ```properties
-    OPENAI_API_KEY=sk-votre-cle-api
-    ```
+Pick a model, type a message and click **Envoyer**; **Thème clair/sombre** switches the theme.
 
-## Utilisation
-
-1. Lancez l'application :
-
-    ```sh
-    python main.py
-    ```
-
-2. Utilisez l'interface pour envoyer des messages texte ou des images à l'API OpenAI et afficher les réponses.
-
-## Fonctionnalités
-
-- Envoyer des messages texte et afficher les réponses mot par mot.
-- Envoyer des images et afficher les réponses.
-- Basculer entre le thème sombre et le thème clair.
-
-## Contribuer
-
-Les contributions sont les bienvenues ! Veuillez soumettre une pull request ou ouvrir une issue pour discuter des changements que vous souhaitez apporter.
-
-## Licence
-
-Ce projet est sous licence MIT. Voir le fichier LICENSE pour plus de détails.
+The code uses the legacy `openai.ChatCompletion` API of the OpenAI Python library.
